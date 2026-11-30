@@ -60,6 +60,12 @@
     catch (e) { var mem = {}; return { getItem: function (k) { return mem[k] || null; }, setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; } }; }
   }
 
+  function readGuestContext() {
+    var m = document.cookie.match(/(?:^|;\s*)vButler-chatbot-guest-details=([^;]*)/);
+    if (!m) return null;
+    try { return JSON.parse(decodeURIComponent(m[1])); } catch (e) { return null; }
+  }
+
   function newSessionId() {
     var b = new Uint8Array(12);
     (window.crypto || window.msCrypto).getRandomValues(b);
@@ -315,7 +321,7 @@
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 170000);
 
-    fetch(cfg.endpoint, { method: 'POST', headers: headers, signal: ctl.signal, body: JSON.stringify({ sessionId: sessionId(), message: message, action: action }) })
+    fetch(cfg.endpoint, { method: 'POST', headers: headers, signal: ctl.signal, body: JSON.stringify({ sessionId: sessionId(), message: message, action: action, context: readGuestContext() }) })
       .then(function (res) {
         return res.text().then(function (t) {
           var data = null; try { data = JSON.parse(t); } catch (e) { data = null; }
