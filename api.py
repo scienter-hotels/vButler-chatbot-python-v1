@@ -174,6 +174,7 @@ async def proxy_chat(request: Request):
     session_id = body.get("sessionId") or body.get("session_id", "widget-default")
     message    = body.get("message") or ""
     action     = body.get("action") or ""
+    context    = body.get("context")
 
     chat_svc: ChatService = request.app.state.chat
     outcome = await chat_svc.handle(
@@ -181,6 +182,7 @@ async def proxy_chat(request: Request):
         session_id=session_id,
         message=message,
         action=action,
+        context=context,
     )
     return JSONResponse(
         status_code=outcome.http,
