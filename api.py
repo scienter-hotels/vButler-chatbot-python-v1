@@ -91,6 +91,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="vButler Hotel Chat API", lifespan=lifespan)
 
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
+
 # Serve widget assets (JS, CSS, PNGs) at /widget/...
 app.mount("/widget", StaticFiles(directory=str(_STATIC_DIR / "widget")), name="widget")
 
