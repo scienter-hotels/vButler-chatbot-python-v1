@@ -1,0 +1,9 @@
+name: hotel-chatbot-scienter
+dockerfile_path: Dockerfile
+resources:
+  cpu: '0.5'
+  memory: 1.0Gi
+env:
+  MCP_SERVER_URL: https://login.inspire.destinity.lk/vbutler-mcp
+  MCP_API_KEY: LQ7gHPFSTJuQsulfuRwQPajyPF2xO8ZdlAI5dBOmUhHp
+  AZURE_STORAGE_CONNECTION_STRING: ""  # Set via deployment environment secrets

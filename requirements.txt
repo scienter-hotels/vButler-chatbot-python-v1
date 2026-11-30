@@ -1,0 +1,25 @@
+# ── Agent framework (Foundry hosted-agent, used by main.py) ──────────────────
+agent-framework-foundry
+agent-framework-foundry-hosting==1.0.0b260918
+
+# ── MCP server ────────────────────────────────────────────────────────────────
+fastmcp
+
+# ── Thin API (api.py) ─────────────────────────────────────────────────────────
+fastapi
+uvicorn[standard]
+gunicorn
+
+# ── Azure auth ────────────────────────────────────────────────────────────────
+azure-identity
+azure-storage-blob
+
+# ── HTTP client (MCP client) ──────────────────────────────────────────────────
+httpx
+
+# ── Config ────────────────────────────────────────────────────────────────────
+python-dotenv
+
+# ── Tests ─────────────────────────────────────────────────────────────────────
+pytest
+pytest-asyncio

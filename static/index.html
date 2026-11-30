@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browns Hotels &amp; Resorts | vButler</title>
+  <link rel="icon" href="/widget/hotel-chat-avatar.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Taviraj:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #224890;
+      --ink: #3b3b3b;
+      --text: #646464;
+      --line: #e6e6e6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--text); background: #fff; font-family: "Taviraj", Georgia, "Times New Roman", serif; font-weight: 300; }
+    a { color: inherit; text-decoration: none; }
+    .sans { font-family: "Montserrat", "Segoe UI", system-ui, sans-serif; }
+
+    /* utility bar */
+    .topbar {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 30; height: 56px; padding: 0 60px;
+      display: flex; align-items: center; justify-content: space-between; color: #fff;
+      background: rgba(31, 41, 61, .6); font: 500 13px/1 "Montserrat", sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .topbar .left, .topbar .right { display: flex; align-items: center; gap: 30px; }
+    .topbar .sep { opacity: .5; }
+
+    /* header */
+    .header { position: absolute; top: 56px; left: 0; right: 0; z-index: 25; height: 200px; padding: 0 60px; display: flex; align-items: center; justify-content: space-between; color: #fff; transition: background .2s; }
+    .header .logo img { height: 110px; width: auto; display: block; }
+    .header .logo .color { display: none; }
+    .nav { display: flex; align-items: center; gap: 28px; font: 600 16px/1 "Montserrat", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+    .nav a:hover { opacity: .75; }
+    .nav .book { display: none; border: 2px solid #111; color: #111; padding: 14px 28px; letter-spacing: .12em; background: transparent; font: inherit; cursor: pointer; }
+
+    body.scrolled .topbar { display: none; }
+    body.scrolled .header { position: fixed; top: 0; height: 84px; background: #fff; color: var(--ink); box-shadow: 0 1px 8px rgba(0,0,0,.12); }
+    body.scrolled .header .logo img { height: 62px; }
+    body.scrolled .header .logo .white { display: none; }
+    body.scrolled .header .logo .color { display: block; }
+    body.scrolled .nav { font-size: 15px; font-weight: 500; letter-spacing: .13em; }
+    body.scrolled .nav .book { display: inline-block; }
+
+    /* hero */
+    .hero {
+      position: relative; height: 700px; min-height: 70vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 38px;
+      background: linear-gradient(180deg, rgba(14,28,52,.45), rgba(14,28,52,.1) 40%, rgba(14,28,52,.15)), url("https://dz3vy4jhqsnnj.cloudfront.net/2026/05/JOH01277-1920x950.jpg.jpeg") center / cover, #26456f;
+    }
+    .hero h2 { margin: 0 0 62px; padding: 0 20px; text-align: center; color: #fff; font: 300 clamp(30px, 3.6vw, 46px)/1.15 "Taviraj", serif; letter-spacing: -1.5px; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+    .booking {
+      width: min(1720px, calc(100% - 180px)); min-height: 80px; padding: 12px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      background: rgba(255,255,255,.9); color: #3b3b3b; font-family: "Montserrat", sans-serif;
+    }
+    .booking .field { padding: 0 26px; border-left: 1px solid #333; height: 48px; display: flex; flex-direction: column; justify-content: center; }
+    .booking .field small { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #3b3b3b; }
+    .booking .field b { font-size: 15px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
+    .btn-blue { border: 0; background: var(--blue); color: #fff; padding: 16px 28px; font: 600 15px/1 "Montserrat", sans-serif; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+    .btn-blue:hover { background: #1b3b78; }
+
+    /* hotel cards */
+    .intro { max-width: 880px; margin: 0 auto; padding: 90px 24px 50px; text-align: center; }
+    .intro h1 { margin: 0 0 22px; color: var(--ink); font: 300 clamp(38px, 5vw, 60px)/1.05 "Taviraj", serif; letter-spacing: -3px; }
+    .intro p { margin: 0; font-size: 20px; line-height: 1.7; color: var(--text); }
+    .hotels { max-width: 1780px; margin: 0 auto; padding: 30px 60px 70px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 46px 46px; }
+    .card { display: block; text-align: center; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; color: inherit; }
+    .card .photo { display: block; width: 100%; aspect-ratio: 822 / 606; object-fit: cover; background: #dfe6ef; }
+    .card h3 { margin: 26px 0 14px; color: var(--ink); font: 500 clamp(22px, 2.2vw, 30px)/1.2 "Montserrat", sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+    .card .rule { width: min(560px, 70%); height: 1px; background: var(--line); margin: 0 auto 14px; }
+    .card .ask { font: 500 13px "Montserrat", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+    .card:hover .ask { text-decoration: underline; }
+    .card:hover .photo { filter: brightness(1.04); }
+
+    /* footer */
+    .demo-note { max-width: 980px; margin: 0 auto 70px; padding: 18px 22px; border: 1px solid #f0dcae; background: #fff7e6; color: #5a3d00; font: 400 14px/1.6 "Montserrat", sans-serif; }
+    footer { background: #14233f; color: #c7d0e0; padding: 54px 60px 40px; font: 400 14px/1.7 "Montserrat", sans-serif; }
+    footer .row { max-width: 1780px; margin: 0 auto; display: flex; gap: 40px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    footer img { height: 90px; }
+    footer nav { display: flex; gap: 28px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; font-size: 13px; }
+    footer small { display: block; max-width: 1780px; margin: 28px auto 0; opacity: .7; }
+
+    @media (max-width: 1000px) {
+      .topbar { padding: 0 18px; } .topbar .right { display: none; }
+      .header { padding: 0 18px; top: 56px; height: 130px; } .header .logo img { height: 84px; }
+      .nav a:not(.book) { display: none; }
+      .booking { width: calc(100% - 36px); padding: 14px; justify-content: center; } .booking .field { border-left: 0; padding: 0 10px; }
+      .hero h2 { margin-bottom: 40px; } .hero { padding-bottom: 24px; }
+      .hotels { grid-template-columns: 1fr; padding: 20px 18px 50px; gap: 38px; }
+      footer { padding: 40px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="left"><span>Browns Hotels &amp; Resorts</span><span class="sep">|</span><span>Corporate Home</span></div>
+    <div class="right"><span>Blog</span><span>Careers</span><span>Contact Us</span><span>Gift Cards</span></div>
+  </div>
+
+  <header class="header">
+    <a class="logo" href="#" aria-label="Browns Hotels &amp; Resorts">
+      <img class="white" alt="Browns Hotels &amp; Resorts" src="https://dz3vy4jhqsnnj.cloudfront.net/2025/03/browns-logo-white-full-1-1-1.png">
+      <img class="color" alt="" src="https://dz3vy4jhqsnnj.cloudfront.net/2022/02/browns-corp-logo-color-1.svg">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#hotels">Hotels &amp; Resorts</a>
+      <a href="#hotels">Experiences</a>
+      <a href="#hotels">Offers</a>
+      <button class="book" type="button" data-open-chat>Book now</button>
+    </nav>
+  </header>
+
+  <section class="hero" aria-label="Browns Hotels &amp; Resorts">
+    <h2>Explore the burgeoning tropical beauty of Sri Lanka</h2>
+    <div class="booking">
+      <div></div>
+      <div class="field"><small>Check-in</small><b>Choose a date</b></div>
+      <div class="field"><small>Check-out</small><b>Choose a date</b></div>
+      <button class="btn-blue" type="button" data-open-chat>Book now</button>
+    </div>
+  </section>
+
+  <main id="hotels">
+    <section class="intro">
+      <h1>Our Hotels and Resorts</h1>
+      <p>From the ancient Cultural Triangle to the golden southern coast, every Browns hotel is a retreat of elegant comfort. Ask vButler, our virtual concierge, about any of them, check live availability, or make a booking.</p>
+    </section>
+
+    <section class="hotels" aria-label="Hotels">
+      <button class="card" data-ask="Tell me about Hotel Sigiriya"><img class="photo" loading="lazy" alt="" src="https://dz3vy4jhqsnnj.cloudfront.net/sites/2/2026/05/sigiriya-corp-hm-feat.jpg"><h3>Hotel Sigiriya</h3><div class="rule"></div><span class="ask">Ask vButler</span></button>
+      <button class="card" data-ask="Tell me about Thaala Bentota"><img class="photo" loading="lazy" alt="" src="https://dz3vy4jhqsnnj.cloudfront.net/sites/3/2026/05/950700.png"><h3>Thaala Bentota</h3><div class="rule"></div><span class="ask">Ask vButler</span></button>
+      <button class="card" data-ask="Tell me about Club Hotel Dolphin"><img class="photo" loading="lazy" alt="" src="https://dz3vy4jhqsnnj.cloudfront.net/sites/4/2026/05/950700-2.png"><h3>Club Hotel Dolphin</h3><div class="rule"></div><span class="ask">Ask vButler</span></button>
+      <button class="card" data-ask="Tell me about Dickwella Resort &amp; Spa"><img class="photo" loading="lazy" alt="" src="https://dz3vy4jhqsnnj.cloudfront.net/sites/5/2026/05/dickwella-corp-hm-feat.jpg"><h3>Dickwella Resort &amp; Spa</h3><div class="rule"></div><span class="ask">Ask vButler</span></button>
+      <button class="card" data-ask="Tell me about The Calm Resort &amp; Spa"><img class="photo" loading="lazy" alt="" src="https://dz3vy4jhqsnnj.cloudfront.net/sites/6/2026/05/calm-corp-hm-feat.jpg"><h3>The Calm Resort &amp; Spa</h3><div class="rule"></div><span class="ask">Ask vButler</span></button>
+      <button class="card" data-ask="Tell me about The Eden Beruwala"><img class="photo" loading="lazy" alt="" src="https://dz3vy4jhqsnnj.cloudfront.net/sites/8/2026/05/calm-corp-hm-feat-1.jpg"><h3>The Eden Beruwala</h3><div class="rule"></div><span class="ask">Ask vButler</span></button>
+      <button class="card" data-ask="Tell me about Ayugiri Ayurveda Wellness Resort"><img class="photo" loading="lazy" alt="" src="https://dz3vy4jhqsnnj.cloudfront.net/sites/10/2026/05/950700-3.png"><h3>Ayugiri Ayurveda Wellness Resort</h3><div class="rule"></div><span class="ask">Ask vButler</span></button>
+      <button class="card" data-ask="Tell me about The Paradise Dambulla"><img class="photo" loading="lazy" alt="" src="https://dz3vy4jhqsnnj.cloudfront.net/sites/11/2024/10/950x.jpg"><h3>The Paradise Dambulla</h3><div class="rule"></div><span class="ask">Ask vButler</span></button>
+      <button class="card" data-ask="Tell me about Newburgh Ella"><img class="photo" loading="lazy" alt="" src="https://dz3vy4jhqsnnj.cloudfront.net/sites/12/2026/05/950700-1.png"><h3>Newburgh Ella</h3><div class="rule"></div><span class="ask">Ask vButler</span></button>
+    </section>
+
+    <p class="demo-note"><strong>vButler demo.</strong> This page connects to the Browns Hotels vButler backend. Chat responses are AI-generated. Please do not enter real card details.</p>
+  </main>
+
+  <footer>
+    <div class="row">
+      <img alt="Browns Hotels &amp; Resorts" src="https://dz3vy4jhqsnnj.cloudfront.net/2025/03/browns-logo-white-full-1-1-1.png">
+      <nav><a href="#hotels">Hotels &amp; Resorts</a><a href="#hotels">Experiences</a><a href="#hotels">Offers</a><a href="#hotels">Sustainability</a></nav>
+    </div>
+    <small>Browns Hotels &amp; Resorts. vButler demo page.</small>
+  </footer>
+
+  <script>
+    (function () {
+      function onScroll() { document.body.classList.toggle('scrolled', window.scrollY > 80); }
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    })();
+
+    document.addEventListener('click', function (e) {
+      var open = e.target.closest('[data-open-chat]'), ask = e.target.closest('[data-ask]');
+      if (!window.vButler) return;
+      if (ask) { e.preventDefault(); window.vButler.ask(ask.getAttribute('data-ask')); }
+      else if (open) { e.preventDefault(); window.vButler.open(); }
+    });
+  </script>
+
+  <script src="/widget/vbutler-widget.js" data-endpoint="/proxy/chat"></script>
+</body>
+</html>
