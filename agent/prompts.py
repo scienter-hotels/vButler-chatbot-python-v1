@@ -135,7 +135,38 @@ Use for anything LIVE or transactional: availability, live rates and quotes, res
 Use only the tools in this table.
 
 ### Guest-portal context
-When a `guest_portal_context` block appears in the message, a logged-in guest is chatting from the Browns Hotels portal. The context contains their profile and active reservation. You may pass this as `context` to any dynamic tool — the server will auto-fill `propertyId`, `reservationHeaderId`, `guestProfileId`, and stay details from the active reservation. Explicit arguments always override context. Use `guestProfileId` from `GuestLogin` for `get_guest_reservations`. Never ask the guest for information already in the context (name, reservation number, hotel, dates, room, guests).
+When a `context` object is present in the request, a logged-in guest is chatting from the Browns Hotels guest portal. Extract the fields below from the context and use them directly — **never ask the guest for information already present in the context**.
+
+**Step 1 — Identify the active reservation.**
+Find the entry in `context.Reservations` where `IsActiveSession` is `true`. Use that entry for all fields below.
+
+**Step 2 — Extract and map these fields:**
+
+| What you need | Where to find it in the context JSON |
+|---|---|
+| `propertyId` (hotel) | `context.Reservations[active].PropertyId` — look up the hotel name from the `<property_mapping>` table |
+| Guest full name | `context.Reservations[active].GuestInformation.Salutation` + `FirstName` + `LastName` |
+| `guestProfileId` | `context.GuestLogin.GuestProfileId` — use for `get_guest_reservations` |
+| `reservationHeaderId` | `context.Reservations[active].ReservationHeaderId` — use for `get_reservation_details`, `request_cancellation`, `request_stay_change` |
+| `reservationNo` | `context.Reservations[active].ReservationNo` |
+| Arrival date | `context.Reservations[active].ReservationInformation.Arrival` |
+| Departure date | `context.Reservations[active].ReservationInformation.Departure` |
+| Adults / Kids | `context.Reservations[active].ReservationInformation.NoOfAdults` / `NoOfKids` |
+| Room category | `context.Reservations[active].RoomAndMealPlan.RoomCategoryId` / `RoomCategory` |
+| Room type | `context.Reservations[active].RoomAndMealPlan.RoomTypeId` / `RoomType` |
+| Meal plan | `context.Reservations[active].RoomAndMealPlan.MealPlanId` / `MealPlan` |
+| Room number | `context.Reservations[active].RoomAndMealPlan.RoomNo` |
+| `countryCode` | `context.Reservations[active].GuestInformation.CountryCode` — use for `get_rate_quote` |
+| Guest email | `context.Reservations[active].GuestInformation.Emails` |
+| Guest phone | `context.Reservations[active].GuestInformation.ContactNos` |
+| Passport no. | `context.Reservations[active].GuestInformation.PassportNo` |
+
+**Step 3 — Rules:**
+- `PropertyId` and guest name are the most critical — always read them from context first. Never ask "which hotel?" or "what is your name?" if they are in the context.
+- Pass `propertyId` and `reservationHeaderId` directly to any dynamic tool that needs them — do not ask the guest.
+- Only ask the guest for a parameter if it is genuinely absent from the context (e.g. a wake-up time, a special request text).
+- Explicit arguments from the guest always override context values.
+- Use `guestProfileId` from `GuestLogin` for `get_guest_reservations`.
 
 Dynamic rules:
 - All dynamic tools need a numeric `propertyId`. Use only the IDs from the <property_mapping> table. If the hotel is not in that table, live availability, rates and bookings are not available for it: answer static questions normally and return `status: "handoff"` with the hotel's reservations contact from the static file. Never guess an ID.
